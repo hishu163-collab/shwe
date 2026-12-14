@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #ffb6d5, #d8b4fe, #ffcce6);
+    color: #fff;
+    text-align: center;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 18px;
+    position: relative;
+}
+
+.glow {
+    position: fixed;
+    width: 250px;
+    height: 250px;
+    background: #fff;
+    filter: blur(100px);
+    opacity: 0.35;
+    top: 10%;
+    left: 10%;
+    pointer-events: none;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 9vw, 4.5rem);
+    color: #fff;
+    text-shadow: 0 4px 20px #d63384;
+    animation: fadeIn 2s ease;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    margin: 15px 0 25px;
+    letter-spacing: 2px;
+    color: #fff;
+}
+
+.cake {
+    font-size: 90px;
+    margin: 15px 0;
+    animation: bounce 2s infinite;
+}
+
+.card {
+    width: 100%;
+    max-width: 600px;
+    padding: 35px 25px;
+    background: rgba(255,255,255,0.22);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(150, 30, 100, 0.2);
+    animation: fadeIn 2s ease;
+}
+
+.card h2 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.message {
+    font-size: 1.12rem;
+    line-height: 1.9;
+    color: #fff;
+    white-space: pre-line;
+}
+
+button {
+    margin-top: 28px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    background: #fff;
+    color: #d63384;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #ffe4f0;
+}
+
+#surprise {
+    display: none;
+    margin-top: 25px;
+    font-size: 1.3rem;
+    line-height: 1.7;
+    animation: fadeIn 1.5s ease;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 22px;
+    animation: floatUp 7s linear infinite;
+    pointer-events: none;
+}
+
+footer {
+    margin-top: 35px;
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 480px) {
+    .card { padding: 28px 18px; }
+    .message { font-size: 1rem; }
+    .cake { font-size: 75px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<div class="container">
+
+    <h1>Happy Birthday!</h1>
+
+    <p class="subtitle">A special day for a special soul ✨</p>
+
+    <div class="cake">🎂</div>
+
+    <div class="card">
+
+        <h2>To the Birthday Girl ❤️</h2>
+
+        <p class="message">
+May your smile always shine brighter
+than the stars in the sky.
+
+May every little dream find its way
+into your beautiful life.
+
+You deserve all the happiness,
+love and magic this world can offer.
+
+Keep shining, keep smiling
+and never stop being YOU! 💗
+
+        </p>
+
+        <button onclick="showSurprise()">
+            Open Your Surprise 🎁
+        </button>
+
+        <div id="surprise">
+            💖 You are someone's favourite
+            reason to smile.
+
+            <br><br>
+
+            If I could make one wish today,
+            it would be to see you happy
+            every single day.
+
+            <br><br>
+
+            Forever stay magical! 🌙✨
+        </div>
+
+    </div>
+
+    <footer>
+        Made with endless love ❤️
+    </footer>
+
+</div>
+
+<script>
+
+// Confetti celebration
+function celebrate() {
+    confetti({
+        particleCount: 150,
+        spread: 100,
+        origin: { y: 0.6 }
+    });
+}
+
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
+
+    // Celebration burst
+    celebrate();
+
+    // Extra fireworks
+    setTimeout(() => {
+        confetti({
+            particleCount: 100,
+            spread: 150,
+            origin: { x: 0.2, y: 0.5 }
+        });
+    }, 500);
+
+    setTimeout(() => {
+        confetti({
+            particleCount: 100,
+            spread: 150,
+            origin: { x: 0.8, y: 0.5 }
+        });
+    }, 900);
+}
+
+// Initial birthday celebration
+window.addEventListener("load", () => {
+    celebrate();
+});
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["❤️", "💗", "💕", "💖", "✨"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 700);
+
+</script>
+
+</body>
+</html>
